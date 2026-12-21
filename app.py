@@ -20,6 +20,9 @@ header[data-testid="stHeader"]{background:transparent}
 .block-container{max-width:1500px;padding-top:1.5rem;padding-bottom:2.5rem}
 section[data-testid="stSidebar"]{background:#101a2d;border-right:1px solid var(--line)}
 section[data-testid="stSidebar"] *{color:#e8efff}
+/* Keep the city selector in the dashboard palette. */
+section[data-testid="stSidebar"] [data-baseweb="tag"]{background:#1d5b61!important;border:1px solid #55d6be!important}
+section[data-testid="stSidebar"] [data-baseweb="tag"] span{color:#f2fffc!important}
 .hero{padding:28px 32px;border:1px solid #34496f;border-radius:22px;background:linear-gradient(115deg,#19294b,#28234e 58%,#16404a);margin-bottom:24px}
 .kicker{color:#8be8d6;font-size:11px;font-weight:800;letter-spacing:2px}
 .hero h1{color:#fff;font-size:34px;font-weight:800;margin:8px 0 4px}
@@ -89,7 +92,7 @@ st.sidebar.markdown("## 🌙 Night Owl")
 st.sidebar.caption("Explore late-night delivery performance")
 if not city.empty and "city_clean" in city.columns:
     options=sorted(city.city_clean.dropna().unique().tolist())
-    selected=st.sidebar.multiselect("📍 Cities",options,default=options)
+    selected=st.sidebar.multiselect("📍 Choose cities",options,default=options,help="Select one or more cities to update the city comparison.")
     city_view=city[city.city_clean.isin(selected)].copy()
 else:
     city_view=city.copy()
@@ -149,12 +152,16 @@ with overview:
             fig.update_traces(line=dict(color="#55d6be",width=3),marker=dict(color="#a78bfa",size=7))
             fig.update_layout(**layout)
             st.plotly_chart(fig,use_container_width=True)
+        st.caption("Weekly totals show delivered orders placed from 00:00 to 03:59 IST. Changes can reflect demand, customer activity and operational conditions.")
     st.markdown('<div class="heading">🔍 City-level economics</div>',unsafe_allow_html=True)
     if not city_view.empty:
         view=city_view.copy()
         for col in ["variable_margin","allocated_cost","unallocated_cost","total_contribution","cm_per_order"]:
             if col in view.columns: view[col]=view[col].map(money)
+        friendly_names={"city_clean":"City","orders":"Night orders","variable_margin":"Variable margin","allocated_cost":"Allocated store cost","unallocated_cost":"Unallocated cost","total_contribution":"Total contribution","cm_per_order":"Contribution / order"}
+        view=view.rename(columns=friendly_names)
         st.dataframe(styled(view),use_container_width=True,hide_index=True)
+        st.caption("Note: The prepared city output allocates ₹515,200 in night-store cost to each city. Confirm this allocation against the original store-level cost model before using it for budgeting.")
         if "cm_per_order" in city_view.columns:
             worst=city_view.sort_values("cm_per_order").iloc[0]
             st.markdown(f'<div class="insight"><b>KEY BUSINESS INSIGHT</b><br>{worst["city_clean"]} is the weakest selected city at {money(worst["cm_per_order"])} contribution per night order.</div>',unsafe_allow_html=True)
