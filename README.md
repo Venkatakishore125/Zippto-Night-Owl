@@ -112,7 +112,7 @@ The dashboard reads the prepared files in `outputs/`.
 
 ## Rebuilding the order-level prepared data
 
-The original challenge source files are not included in this repository. If you have those files, place them in `data/raw/` using the filenames listed in [data/README.md](data/README.md), then run:
+The seven challenge source files are included in `data/`. The preparation script reads the compressed orders CSV and the supporting source files using the filenames listed in [data/README.md](data/README.md). Run:
 
 ```bash
 python src/prepare_data.py
@@ -138,5 +138,5 @@ This script creates `data/processed/cleaned_orders.csv.gz` and `data/processed/s
 - The 22% goods margin is an assumption applied uniformly.
 - Daytime comparisons are descriptive and do not prove that the night launch caused the differences.
 - The short weekly series is not enough for a strong long-term forecast.
-- The notebook uses prepared summary tables because the original raw source files are not included.
+- The notebook uses the committed prepared summary tables; the source files are also included in `data/` for the order-level preparation workflow.
 - City contribution depends on the supplied night-store cost allocation.
