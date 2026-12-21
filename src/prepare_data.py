@@ -1,7 +1,7 @@
 """
 Prepare the order-level analysis data used by Zippto Night Owl.
 
-Expected source files (kept outside GitHub):
+Expected source files (committed in data/):
     data/orders (1).csv.gz
     data/stores.csv
     data/experiment_assignment.csv
@@ -36,7 +36,7 @@ REQUIRED_FILES = [
 missing = [name for name in REQUIRED_FILES if not (RAW / name).exists()]
 if missing:
     raise FileNotFoundError(
-        "Missing source file(s) in data/raw/: " + ", ".join(missing)
+        "Missing source file(s) in data/:  + ", ".join(missing)
         + ". See data/README.md for the expected files."
     )
 
