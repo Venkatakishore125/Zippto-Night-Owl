@@ -1,14 +1,16 @@
 # Source data
 
-The seven original challenge files are included in this folder:
+The seven original Zippto Night Owl v1.1 challenge files are included in this folder:
 
-- `orders (1).csv.gz` — compressed CSV order-level data. Pandas reads it directly with gzip compression.
+- `orders.csv` — original order-level CSV (about 340,000 raw rows). This file is stored using Git LFS because it is larger than a normal GitHub file upload.
 - `customers.csv` — customer details.
 - `stores.csv` — store and city details.
 - `riders.csv` — rider details.
 - `experiment_assignment.csv` — customer experiment groups.
 - `cost_sheet.json` — cost and margin assumptions.
 - `cost_rider_by_hour.csv` — hourly rider cost assumptions.
+
+The `orders.csv` file is the original source file from the v1.1 challenge dataset. The older compressed copy is no longer used.
 
 ## Rebuild the prepared order-level data
 
