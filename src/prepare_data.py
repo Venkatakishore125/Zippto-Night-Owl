@@ -2,7 +2,7 @@
 Prepare the order-level analysis data used by Zippto Night Owl.
 
 Expected source files (committed in data/):
-    data/orders (1).csv.gz
+    data/orders.csv
     data/stores.csv
     data/experiment_assignment.csv
     data/cost_rider_by_hour.csv
@@ -27,7 +27,7 @@ OUT = ROOT / "data" / "processed"
 OUT.mkdir(parents=True, exist_ok=True)
 
 REQUIRED_FILES = [
-    "orders (1).csv.gz",
+    "orders.csv",
     "stores.csv",
     "experiment_assignment.csv",
     "cost_rider_by_hour.csv",
@@ -40,7 +40,7 @@ if missing:
         + ". See data/README.md for the expected files."
     )
 
-orders = pd.read_csv(RAW / "orders (1).csv.gz", compression="gzip")
+orders = pd.read_csv(RAW / "orders.csv")
 stores = pd.read_csv(RAW / "stores.csv")
 assignment = pd.read_csv(RAW / "experiment_assignment.csv")
 rider_costs = pd.read_csv(RAW / "cost_rider_by_hour.csv")
@@ -56,7 +56,7 @@ require_columns(
     ["order_id", "customer_id", "store_id", "source_system", "created_at",
      "status", "is_test", "gmv", "discount", "delivery_fee",
      "promised_minutes", "delivered_minutes"],
-    "orders (1).csv.gz",
+    "orders.csv",
 )
 require_columns(stores, ["store_id", "city", "night_enabled"], "stores.csv")
 require_columns(assignment, ["customer_id", "experiment_group"], "experiment_assignment.csv")
