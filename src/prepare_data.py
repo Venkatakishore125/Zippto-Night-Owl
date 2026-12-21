@@ -36,7 +36,7 @@ REQUIRED_FILES = [
 missing = [name for name in REQUIRED_FILES if not (RAW / name).exists()]
 if missing:
     raise FileNotFoundError(
-        "Missing source file(s) in data/:  + ", ".join(missing)
+        "Missing source file(s) in data/: " + ", ".join(missing)
         + ". See data/README.md for the expected files."
     )
 
