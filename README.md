@@ -30,6 +30,10 @@ Order frequency increased by **14.85%** (statistically significant). Conversion 
 
 **Recommendation:** Do not scale blanket free delivery overnight. Test a minimum basket value, service fee, or targeted incentive and evaluate contribution alongside frequency.
 
+## Live dashboard
+
+Explore the deployed Streamlit application: https://venkatakishore125-zippto-night-owl-app-vpmxuz.streamlit.app/
+
 ## Dashboard
 
 The Streamlit dashboard includes:
