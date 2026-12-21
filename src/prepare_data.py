@@ -2,11 +2,11 @@
 Prepare the order-level analysis data used by Zippto Night Owl.
 
 Expected source files (kept outside GitHub):
-    data/raw/orders.csv
-    data/raw/stores.csv
-    data/raw/experiment_assignment.csv
-    data/raw/cost_rider_by_hour.csv
-    data/raw/cost_sheet.json
+    data/orders (1).csv.gz
+    data/stores.csv
+    data/experiment_assignment.csv
+    data/cost_rider_by_hour.csv
+    data/cost_sheet.json
 
 Run from the repository root:
     python src/prepare_data.py
@@ -22,12 +22,12 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw"
+RAW = ROOT / "data"
 OUT = ROOT / "data" / "processed"
 OUT.mkdir(parents=True, exist_ok=True)
 
 REQUIRED_FILES = [
-    "orders.csv",
+    "orders (1).csv.gz",
     "stores.csv",
     "experiment_assignment.csv",
     "cost_rider_by_hour.csv",
@@ -40,7 +40,7 @@ if missing:
         + ". See data/README.md for the expected files."
     )
 
-orders = pd.read_csv(RAW / "orders.csv")
+orders = pd.read_csv(RAW / "orders (1).csv.gz", compression="gzip")
 stores = pd.read_csv(RAW / "stores.csv")
 assignment = pd.read_csv(RAW / "experiment_assignment.csv")
 rider_costs = pd.read_csv(RAW / "cost_rider_by_hour.csv")
@@ -56,7 +56,7 @@ require_columns(
     ["order_id", "customer_id", "store_id", "source_system", "created_at",
      "status", "is_test", "gmv", "discount", "delivery_fee",
      "promised_minutes", "delivered_minutes"],
-    "orders.csv",
+    "orders (1).csv.gz",
 )
 require_columns(stores, ["store_id", "city", "night_enabled"], "stores.csv")
 require_columns(assignment, ["customer_id", "experiment_group"], "experiment_assignment.csv")
