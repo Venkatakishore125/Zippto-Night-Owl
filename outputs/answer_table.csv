@@ -8,6 +8,6 @@ question_no,business_question,answer,query
 7,City with worst night CM,Hyderabad: ₹-54.67 per night order,SELECT city_clean,SUM(contribution_margin)/COUNT(DISTINCT order_id) FROM cleaned_orders WHERE hour<4 GROUP BY 1 ORDER BY 2;
 8,Night repeat rate,"85.72% (7,687/8,968 customers)",SELECT customer_id FROM cleaned_orders WHERE hour<4 GROUP BY 1 HAVING COUNT(DISTINCT order_id)>=2;
 9,Refund rate night vs day,Night 2.72%; Day 1.81%,SELECT CASE WHEN hour<4 THEN 'Night' ELSE 'Day' END,100.0*SUM(refund_gmv)/SUM(gmv) FROM cleaned_orders GROUP BY 1;
-10,Duplicate order rows removed,3,702,Count repeated order_id rows before de-duplication.
+10,Duplicate order rows removed,"3,702",Count repeated order_id rows before de-duplication.
 11,Raw UTC timestamp rows,"102,224",Count raw created_at values ending in Z.
 12,Night orders per assigned user,Free delivery 0.7467; Control 0.6501; Lift 14.85%,Join experiment_assignment to delivered night orders and divide by assigned users.
